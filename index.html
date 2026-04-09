@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Brew House | Handcrafted Coffee</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --cafe-dark: #1c1c1c;
+            --cafe-cream: #f5f1e7;
+            --cafe-gold: #d4af37;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cafe-dark);
+            color: var(--cafe-cream);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Header & Navigation */
+        .site-header {
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(28, 28, 28, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--cafe-gold);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo svg { width: 32px; height: 32px; }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--cafe-cream);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover { color: var(--cafe-gold); }
+
+        .mobile-toggle { display: none; background: none; border: none; color: white; cursor: pointer; }
+
+        /* Hero Section */
+        .home-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.65);
+            z-index: -1;
+        }
+
+        .hero-content { max-width: 800px; padding: 0 20px; }
+        .hero-subtitle { color: var(--cafe-gold); text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem; margin-bottom: 1rem; }
+        .hero-title { font-size: 4.5rem; margin-bottom: 1.5rem; color: #fff; }
+        .hero-description { font-size: 1.2rem; margin-bottom: 2.5rem; opacity: 0.9; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        .btn {
+            padding: 14px 35px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-block;
+            margin: 0 10px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary { background: var(--cafe-gold); color: var(--cafe-dark); border: 2px solid var(--cafe-gold); }
+        .btn-outline { border: 2px solid var(--cafe-gold); color: var(--cafe-gold); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3); }
+
+        /* Menu Section */
+        .menu-section { padding: 100px 5%; background: #222; }
+        .menu-container { max-width: 1200px; margin: 0 auto; }
+        .menu-title-area { text-align: center; margin-bottom: 4rem; }
+        .menu-subtitle { color: var(--cafe-gold); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; }
+        .menu-title { font-size: 3rem; margin-top: 0.5rem; }
+
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--cafe-cream);
+            padding: 10px 30px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border-radius: 50px;
+        }
+
+        .filter-btn.active { background: var(--cafe-gold); color: var(--cafe-dark); border-color: var(--cafe-gold); }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .menu-card {
+            background: var(--cafe-dark);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+        
+        .menu-card:hover { transform: translateY(-10px); }
+        .card-img { width: 100%; height: 220px; object-fit: cover; filter: grayscale(20%); }
+        .card-content { padding: 1.5rem; }
+        .card-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.75rem; }
+        .card-title { color: var(--cafe-gold); font-size: 1.25rem; }
+        .card-price { font-weight: bold; color: #fff; }
+        .card-desc { font-size: 0.9rem; color: #888; }
+
+        /* About Section */
+        .about-section { padding: 100px 5%; }
+        .about-container { max-width: 1200px; margin: 0 auto; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: center; }
+        .about-img { width: 100%; border-radius: 15px; box-shadow: 20px 20px 0 var(--cafe-gold); }
+        .about-subtitle { color: var(--cafe-gold); text-transform: uppercase; }
+        .about-title { font-size: 3rem; margin: 1rem 0; }
+        .about-text { margin-bottom: 1.5rem; color: #ccc; }
+        
+        .stats-row { display: flex; gap: 3rem; margin-top: 2rem; border-top: 1px solid #333; padding-top: 2rem; }
+        .stat-number { font-size: 2rem; font-weight: bold; color: var(--cafe-gold); display: block; }
+        .stat-label { font-size: 0.8rem; text-transform: uppercase; opacity: 0.7; }
+
+        /* Contact Section */
+        .contact-section { padding: 100px 5%; background: #111; }
+        .contact-container { max-width: 1200px; margin: 0 auto; text-align: center; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; margin-top: 4rem; text-align: left; }
+        .info-item { display: flex; gap: 1.5rem; margin-bottom: 2.5rem; }
+        .info-icon { color: var(--cafe-gold); }
+        .info-heading { font-size: 1.1rem; margin-bottom: 0.3rem; }
+        .info-text { color: #888; font-size: 0.95rem; }
+
+        .contact-form { background: #1a1a1a; padding: 2.5rem; border-radius: 8px; }
+        .form-input { width: 100%; padding: 15px; margin-bottom: 1.5rem; background: #252525; border: 1px solid #333; color: #fff; border-radius: 4px; outline: none; }
+        .form-input:focus { border-color: var(--cafe-gold); }
+        .submit-btn { width: 100%; padding: 15px; background: var(--cafe-gold); border: none; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: var(--transition); }
+        .submit-btn:hover { background: #b8972e; }
+
+        /* Footer */
+        .site-footer { padding: 50px 5% 30px; border-top: 1px solid #222; }
+        .footer-container { max-width: 1200px; margin: 0 auto; }
+        .footer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
+        .footer-logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-size: 1.2rem; }
+        .footer-socials { display: flex; gap: 2rem; }
+        .social-link { color: #888; text-decoration: none; font-size: 0.9rem; transition: var(--transition); }
+        .social-link:hover { color: var(--cafe-gold); }
+        .footer-bottom { text-align: center; font-size: 0.8rem; color: #555; border-top: 1px solid #222; padding-top: 2rem; }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .hero-title { font-size: 3rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .mobile-toggle { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <nav class="nav-container">
+            <a href="#home" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 2v2"></path>
+                    <path d="M14 2v2"></path>
+                    <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path>
+                    <path d="M6 2v2"></path>
+                </svg>
+                <span>Kape Ka Muna</span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <button class="mobile-toggle" aria-label="Open menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" x2="20" y1="12" y2="12"></line>
+                    <line x1="4" x2="20" y1="6" y2="6"></line>
+                    <line x1="4" x2="20" y1="18" y2="18"></line>
+                </svg>
+            </button>
+        </nav>
+    </header>
+    
+    <section id="home" class="home-section">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1920" 
+             alt="Cozy café interior" 
+             class="hero-img">
+        
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <p class="hero-subtitle">Welcome to</p>
+            <h1 class="hero-title">Kape Ka Muna</h1>
+            <p class="hero-description">
+                Handcrafted coffee, fresh pastries, and a warm atmosphere — your perfect escape from the everyday.
+            </p>
+            
+            <div class="btn-group">
+                <a href="#menu" class="btn btn-primary">Explore Menu</a>
+                <a href="#contact" class="btn btn-outline">Visit Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="menu-container">
+            <div class="menu-title-area">
+                <p class="menu-subtitle">Our Selections</p>
+                <h2 class="menu-title">The Menu</h2>
+            </div>
+    
+            <div class="menu-filters">
+                <button class="filter-btn active" onclick="filterMenu('drinks', this)">Drinks</button>
+                <button class="filter-btn" onclick="filterMenu('pastries', this)">Pastries</button>
+            </div>
+    
+            <div class="menu-grid">
+                <article class="menu-card category-drinks">
+                    <div class="card-img-wrapper">
+                        <img src="https://cdn.dribbble.com/userupload/44795421/file/d67d9a8bf8678b158db09661662e229e.png?resize=752x&vertical=center" alt="Nescafe Orig." class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3 class="card-title">Nescafe Orig.</h3>
+                            <span class="card-price">₱15</span>
+                        </div>
+                        <p class="card-desc">Para kang kinsa ka nibangon?</p>
+                    </div>
+                </article>
+            
+                <article class="menu-card category-drinks">
+                    <div class="card-img-wrapper">
+                        <img src="https://cdn.shopify.com/s/files/1/0557/4269/3571/files/shutterstock_2304675789_480x480.jpg?v=1722567176" alt="kopiko" class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3 class="card-title">Kopiko</h3>
+                            <span class="card-price">₱1</span>
+                        </div>
+                        <p class="card-desc">Budget Meal</p>
+                    </div>
+                </article>
+                <article class="menu-card category-drinks">
+                    <div class="card-img-wrapper">
+                        <img src="https://lucky888shop.net/cdn/shop/products/image_db65d306-0e28-48d5-aeaf-172054cb8a76_580x.jpg?v=1655811135" alt="Lola Remedios" class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3 class="card-title">Lola Remedios</h3>
+                            <span class="card-price">₱11</span>
+                        </div>
+                        <p class="card-desc">Kape? Baka lamig lang yan</p>
+                    </div>
+                </article>
+
+                <article class="menu-card category-pastries" style="display: none;">
+                    <div class="card-img-wrapper">
+                        <img src="https://static01.nyt.com/images/2016/11/11/dining/COOKING-BIBINGKA1/COOKING-FILIPINO1-jumbo.jpg" alt="Bibingka" class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3 class="card-title">Bibingka</h3>
+                            <span class="card-price">₱45</span>
+                        </div>
+                        <p class="card-desc">Sikat pag Pasko</p>
+                    </div>
+                </article>
+            
+                <article class="menu-card category-pastries" style="display: none;">
+                    <div class="card-img-wrapper">
+                        <img src="https://img.buzzfeed.com/thumbnailer-prod-us-east-1/video-api/assets/62298.jpg?resize=1200:*" alt="Cookies" class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3 class="card-title">Cookies</h3>
+                            <span class="card-price">₱5</span>
+                        </div>
+                        <p class="card-desc">Paborito ng mga bata</p>
+                    </div>
+                </article>
+                <article class="menu-card category-pastries" style="display: none;">
+                    <div class="card-img-wrapper">
+                        <img src="https://mercedbakehouse.com/cdn/shop/products/mercedshopify-4_19dfd98f-bab3-4559-a09d-26a08023631f.jpg?v=1593311514" alt="pandesal" class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3 class="card-title">Pandesal</h3>
+                            <span class="card-price">₱2.50/Dalawa Lima</span>
+                        </div>
+                        <p class="card-desc">Masarap sa Umaga</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <div class="about-grid">
+                <div class="about-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800" alt="Our Café" class="about-img">
+                </div>
+                <div class="about-content">
+                    <p class="about-subtitle">Our Story</p>
+                    <h2 class="about-title">About Us</h2>
+                    <p class="about-text">
+                        Founded in 2026, The Kape Ka Muna was born from a simple belief: 
+                        great coffee brings people together. We source our beans directly 
+                        from small-batch farms, roasting them in-house for maximum freshness.
+                    </p>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <span class="stat-number">1 Half</span>
+                            <span class="stat-label">Years Brewing</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">2K</span>
+                            <span class="stat-label">Happy Customers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">32K</span>
+                            <span class="stat-label">Angry Customers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <p class="contact-subtitle">Get In Touch</p>
+            <h2 class="contact-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </div>
+                        <div>
+                            <h3 class="info-heading">Location</h3>
+                            <p class="info-text">Banda Doon</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                        <div>
+                            <h3 class="info-heading">Hours</h3>
+                            <p class="info-text">Araw-Araw, Katok kalang</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Your Name" class="form-input">
+                    <input type="email" placeholder="Your Email" class="form-input">
+                    <textarea placeholder="Your Message" rows="5" class="form-input"></textarea>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <a href="#home" class="footer-logo">Kape Ka Muna</a>
+                <div class="footer-socials">
+                    <a href="#" class="social-link">Instagram</a>
+                    <a href="#" class="social-link">Facebook</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Kape Ka Muna. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function filterMenu(category, btn) {
+            // Highlight selected button
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        
+            // Show/Hide items
+            const items = document.querySelectorAll('.menu-card');
+            items.forEach(item => {
+                if (item.classList.contains('category-' + category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
